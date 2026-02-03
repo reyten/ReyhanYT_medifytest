@@ -1,4 +1,4 @@
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     @csrf
     @if($method == 'edit')
     <div class="form-group">
@@ -47,6 +47,42 @@
             <optio @if($selected == 'ATK') selected @endif>ATK</option>
         </select>
     </div>
+
+    <div class="mb-3">
+    <label for="foto" class="form-label">Foto</label>
+    <input type="file" name="foto" class="form-control">
+</div>
+
+@if(isset($item) && $item->foto)
+    <div class="mb-3">
+        <img src="{{ asset('storage/' . $item->foto) }}"
+             width="120"
+             class="img-thumbnail">
+    </div>
+@endif
+
+@if($method != 'new' && !empty($item->foto))
+    <div class="mt-2">
+        <img src="{{ asset('storage/' . $item->foto) }}"
+             width="120"
+             class="img-thumbnail">
+    </div>
+@endif
+
+<div class="mb-3">
+    <label>Kategori</label>
+    <select name="categories[]" multiple class="form-control">
+
+        @foreach($categories as $cat)
+            <option value="{{ $cat->id }}"
+            @if(isset($item) && $item->categories->contains($cat->id)) selected @endif>
+                {{ $cat->nama }}
+            </option>
+        @endforeach
+
+    </select>
+</div>
+
 
     <button class="btn btn-primary mt-3">Submit</button>
 

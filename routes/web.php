@@ -31,3 +31,7 @@ Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsControl
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+Route::resource('categories', CategoryController::class);
+Route::get('categories/{id}/pdf', 
+    [CategoryController::class, 'printPdf']
+)->name('categories.pdf');
